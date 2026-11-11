@@ -523,18 +523,6 @@
         .brand-slogan .o { color: #dc763a; }
         .brand-slogan .b { color: #446386; }
 
-        /* Wide screens: two columns so the page isn't one long strip */
-        @media (min-width: 960px) {
-            .sketch-container {
-                max-width: 1180px;
-                display: grid;
-                grid-template-columns: 1fr 1fr;
-                column-gap: 72px;
-                align-items: start;
-            }
-            .sketch-footer, .brand-slogan, .brand-rule, .wide-card { grid-column: 1 / -1; }
-        }
-
         .sketch-footer {
             text-align: center;
             padding: 16px 0 8px 0;
@@ -697,20 +685,58 @@
         .sketch-footer { margin-top: 24px; }
 
         /* Who it's for / What's inside tabs */
-        .info-tabs { margin-bottom: 40px; }
+        .info-tabs {
+            background: #ffffff; border: var(--sketch-border);
+            border-radius: 15px 255px 15px 225px/255px 15px 225px 15px;
+            box-shadow: 4px 5px 0 #1c2d3d; padding: 20px 22px; margin-bottom: 40px;
+        }
         .tab-row { display: flex; gap: 10px; }
         .tab-btn {
             flex: 1; font: inherit; font-size: 0.95rem; font-weight: 800; text-transform: uppercase; letter-spacing: .04em;
-            padding: 14px 16px; cursor: pointer; color: #1c2d3d; background: #ffffff;
-            border: 3px solid #1c2d3d; border-bottom: 0; border-radius: 14px 14px 0 0;
+            padding: 10px 14px; cursor: pointer; color: #1c2d3d; background: #ffffff;
+            border: 2px solid #1c2d3d; border-radius: 999px;
         }
         .tab-btn[aria-selected="true"] { background: #1c2d3d; color: #ffffff; }
         .tab-btn:focus-visible { outline: 3px solid #dc763a; outline-offset: 2px; }
-        .tab-panel {
-            background: #ffffff; border: 3px solid #1c2d3d; border-radius: 0 0 14px 14px;
-            box-shadow: 4px 5px 0 #1c2d3d; padding: 20px 22px;
-        }
+        .tab-panel { padding: 16px 4px 0; }
+        @media (max-width: 480px) { .tab-btn { font-size: 0.8rem; padding: 10px 8px; white-space: nowrap; } }
         .wide-card .main-info-text { max-width: 820px; margin-left: auto; margin-right: auto; }
+
+        /* Small buy box */
+        .impulse-checkout-box { padding: 20px 18px; box-shadow: 5px 6px 0 #1c2d3d; border-width: 3px; }
+        .urgency-badge { font-size: 0.72rem; padding: 4px 12px; margin-bottom: 10px; }
+        .promo-hand-tag { font-size: 0.8rem; padding: 4px 10px; margin-bottom: 10px; }
+        .price-layout-row { gap: 12px; margin-bottom: 12px; }
+        .old-hand-num { font-size: 1.2rem; }
+        .new-hand-num { font-size: 3.2rem; }
+        .impulse-action-btn { font-size: 1.05rem; padding: 14px 18px; border-width: 3px; box-shadow: 4px 5px 0 #1c2d3d; max-width: 320px; }
+
+        /* Wide screens: staggered rows instead of two long columns */
+        @media (min-width: 960px) {
+            .sketch-container {
+                max-width: 1180px;
+                display: grid;
+                grid-template-columns: repeat(5, 1fr);
+                grid-template-areas:
+                    "slogan slogan slogan slogan slogan"
+                    "rule rule rule rule rule"
+                    "head head head head head"
+                    "rev rev rev cta cta"
+                    "prev prev tabs tabs tabs"
+                    "foot foot foot foot foot";
+                column-gap: 56px;
+                align-items: center;
+            }
+            .col-left, .col-right { display: contents; }
+            .brand-slogan { grid-area: slogan; }
+            .brand-rule { grid-area: rule; }
+            .wide-card { grid-area: head; margin-bottom: 64px; }
+            .review-card-wrapper { grid-area: rev; margin: 0 0 72px; }
+            .impulse-checkout-box { grid-area: cta; margin: 0 0 72px; }
+            .preview-block { grid-area: prev; margin: 0 0 40px; }
+            .info-tabs { grid-area: tabs; margin: 0 0 40px; }
+            .sketch-footer { grid-area: foot; }
+        }
     </style>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@800&display=swap" rel="stylesheet">
 </head>
