@@ -463,7 +463,7 @@
         .new-hand-num {
             font-weight: 900;
             font-size: 5.5rem;
-            color: var(--g-blue);
+            color: #4285f4; /* Google blue */
             line-height: 1;
         }
 
@@ -526,20 +526,26 @@
         .brand-slogan .o { color: #dc763a; }
         .brand-slogan .b { color: #446386; }
 
+        /* logo to the left of the disclaimer, centered together */
         .sketch-footer {
-            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
             padding: 16px 0 8px 0;
         }
+        .sketch-footer a { flex: none; }
 
         .footer-logo {
             display: block;
             width: 48px;
             height: 48px;
-            margin: 0 auto 8px auto;
+            margin: 0;
             border-radius: 50%;
         }
 
         .disclaimer-text {
+            max-width: 640px;
             font-size: 0.8rem;
             color: #536474;
             line-height: 1.5;
