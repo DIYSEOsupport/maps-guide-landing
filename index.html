@@ -719,7 +719,16 @@
         .price-layout-row { gap: 12px; margin-bottom: 12px; }
         .old-hand-num { font-size: 1.2rem; }
         .new-hand-num { font-size: 3.2rem; }
-        .impulse-action-btn { font-size: 1.05rem; padding: 14px 18px; border-width: 3px; box-shadow: 4px 5px 0 #1c2d3d; max-width: 320px; }
+        .impulse-action-btn { font-size: 1.35rem; padding: 20px 18px; border-width: 3px; box-shadow: 5px 6px 0 #dc763a; background-color: #1c2d3d; animation: none; }
+
+        .buy-bar {
+            position: fixed; z-index: 50; left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom));
+            background: #1c2d3d; color: #ffffff; text-align: center; text-decoration: none; text-transform: uppercase;
+            font: 900 1.05rem/1.25 Impact, "Arial Black", sans-serif;
+            padding: 14px; border: 3px solid #dc763a; border-radius: 14px;
+        }
+        @media (max-width: 959px) { body { padding-bottom: 90px; } }
+        @media (min-width: 960px) { .buy-bar { display: none; } }
 
         /* Wide screens: staggered rows instead of two long columns */
         @media (min-width: 960px) {
@@ -774,6 +783,24 @@
         <p class="main-info-text" data-gumroad-field="description">
             This is a single-file, self-contained checklist designed to help improve your rating. No expensive agency needed, no tech skills necessary, works in any browser, and progress saves automatically as you go.
         </p>
+    </div>
+
+    <!-- Single Tier $9 Checkout Box -->
+    <div class="impulse-checkout-box">
+        <div class="urgency-badge">Limited Time Offer</div>
+        <br>
+        <div class="promo-hand-tag">
+            $12 — use code <strong>FINDME</strong> for $9 (limited time)
+        </div>
+
+        <div class="price-layout-row">
+            <span class="old-hand-num">$12</span>
+            <span class="new-hand-num" data-gumroad-field="price">$9</span>
+        </div>
+
+        <a href="https://diyseosupport.gumroad.com/l/FINDME/FINDME?wanted=true" data-gumroad-action="buy" data-gumroad-price="9.00" class="impulse-action-btn">
+            Buy the guide: $9 with FINDME
+        </a>
     </div>
 
   <div class="col-left">
@@ -897,24 +924,6 @@
   </div>
 
   <div class="col-right">
-    <!-- Single Tier $9 Checkout Box -->
-    <div class="impulse-checkout-box">
-        <div class="urgency-badge">Limited Time Offer</div>
-        <br>
-        <div class="promo-hand-tag">
-            $12 — use code <strong>FINDME</strong> for $9 (limited time)
-        </div>
-
-        <div class="price-layout-row">
-            <span class="old-hand-num">$12</span>
-            <span class="new-hand-num" data-gumroad-field="price">$9</span>
-        </div>
-
-        <a href="https://diyseosupport.gumroad.com/l/FINDME/FINDME?wanted=true" data-gumroad-action="buy" data-gumroad-price="9.00" class="impulse-action-btn">
-            Improve your rank for less than lunch
-        </a>
-    </div>
-
     <!-- Product Preview -->
     <div class="preview-block">
         <div class="preview-frame">
@@ -933,6 +942,9 @@
             Results vary by market and effort — no specific ranking or traffic outcome is guaranteed. Not affiliated with, endorsed by, or sponsored by Google.
         </p>
     </div>
+
+    <!-- Phone and tablet: buy button that stays at the bottom -->
+    <a href="https://diyseosupport.gumroad.com/l/FINDME/FINDME?wanted=true" data-gumroad-action="buy" class="buy-bar">Buy the guide: $9 with FINDME</a>
 
 </div>
 
